@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Management System</title>
+    <style>
+        /* Basic CSS styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+            transition: all 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        /* Additional styles can be added here */
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Dashboard -->
+    <div class="card" style="background-image: linear-gradient(to right, #2563eb, #10b981);">
+        <h2>Dashboard</h2>
+        <p>Clean metrics cards and interactive charts.</p>
+    </div>
+
+    <!-- Course Management -->
+    <div class="card">
+        <h2>Course Management</h2>
+        <p>Course cards, drag-and-drop organization, bulk actions, etc.</p>
+    </div>
+
+    <!-- Student Management -->
+    <div class="card">
+        <h2>Student Management</h2>
+        <p>Data tables, profile modals, enrollment status badges, export functionality.</p>
+    </div>
+
+    <!-- Content Management -->
+    <div class="card">
+        <h2>Content Management</h2>
+        <p>Rich text editor and file upload with drag-and-drop interface.</p>
+    </div>
+
+    <!-- Analytics & Reporting -->
+    <div class="card">
+        <h2>Analytics & Reporting</h2>
+        <p>Professional dashboard widgets, custom chart components, export functionality.</p>
+    </div>
+</div>
+
+<script>
+    // Basic JavaScript for interactivity
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', () => {
+            alert('You clicked on a card!');
+        });
+    });
+</script>
+
+</body>
+</html>
