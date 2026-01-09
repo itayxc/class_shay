@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage Pro | Modern Course Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: all 300ms ease-in-out;
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-xxl: 48px;
+        }
+
+        .dark-mode {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #94a3b8;
+            --accent: #34d399;
+            --background: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: var(--transition);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: var(--spacing-md);
+        }
+
+        h1 { font-size: 2.25rem; }
+        h2 { font-size: 1.875rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+        h5 { font-size: 1.125rem; }
+        h6 { font-size: 1rem; }
+
+        p {
+            font-weight: 400;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .grid-cols-12 {
+            grid-template-columns: repeat(12, 1fr);
+        }
+
+        .col-span-1 { grid-column: span 1 / span 1; }
+        .col-span-2 { grid-column: span 2 / span 2; }
+        .col-span-3 { grid-column: span 3 / span 3; }
+        .col-span-4 { grid-column: span 4 / span 4; }
+        .col-span-5 { grid-column: span 5 / span 5; }
+        .col-span-6 { grid-column: span 6 / span 6; }
+        .col-span-7 { grid-column: span 7 / span 7; }
+        .col-span-8 { grid-column: span 8 / span 8; }
+        .col-span-9 { grid-column: span 9 / span 9; }
+        .col-span-10 { grid-column: span 10 / span 10; }
+        .col-span-11 { grid-column: span 11 / span 11; }
+        .col-span-12 { grid-column: span 12 / span 12; }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .gap-xs { gap: var(--spacing-xs); }
+        .gap-sm { gap: var(--spacing-sm); }
+        .gap-md { gap: var(--spacing-md); }
+        .gap-lg { gap: var(--spacing-lg); }
+
+        .mt-xs { margin-top: var(--spacing-xs); }
+        .mt-sm { margin-top: var(--spacing-sm); }
+        .mt-md { margin-top: var(--spacing-md); }
+        .mt-lg { margin-top: var(--spacing-lg); }
+        .mt-xl { margin-top: var(--spacing-xl); }
+
+        .mb-xs { margin-bottom: var(--spacing-xs); }
+        .mb-sm { margin-bottom: var(--spacing-sm); }
+        .mb-md { margin-bottom: var(--spacing-md); }
+        .mb-lg { margin-bottom: var(--spacing-lg); }
+        .mb-xl { margin-bottom: var(--spacing-xl); }
+
+        .py-md { padding-top: var(--spacing-md); padding-bottom: var(--spacing-md); }
+        .px-md { padding-left: var(--spacing-md); padding-right: var(--spacing-md); }
+
+        .rounded {
+            border-radius: var(--radius);
+        }
+
+        .shadow {
+            box-shadow: var(--shadow);
+        }
+
+        .shadow-lg {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--surface);
+        }
+
+        .card {
+            background-color: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: var(--spacing-lg);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background-color: var(--surface);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.875rem;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-error {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--error);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .skeleton {
+            animation: skeleton-loading 1s linear infinite alternate;
+        }
+
+        @keyframes skeleton-loading {
+            0% { background-color: hsl(200, 20%, 80%); }
+            100% { background-color: hsl(200, 20%, 95%); }
+        }
+
+        .skeleton-text {
+            width: 100%;
+            height: 1rem;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            background-color: var(--surface);
+            box-shadow: var(--shadow-lg);
+            transform: translateX(120%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast-error {
+            border-left: 4px solid var(--error);
+        }
+
+        .filter-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            background-color: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-chip.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .drag-handle {
+            cursor: move;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .grid-cols-12 > * {
+                grid-column: span 12;
+            }
+            
+            .col-span-12\@sm { grid-column: span 12; }
+            
+            h1 { font-size: 1.875rem; }
+            h2 { font-size: 1.5rem; }
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--surface);
+            box-shadow: var(--shadow);
+            padding: var(--spacing-md) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-md);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 1.25rem;
+        }
+
+        /* Main Layout */
+        main {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .search-bar {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .search-input {
+            padding-left: 40px;
+        }
+
+        /* Dashboard Specific Styles */
+        .metrics-grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary), #3b82f6);
+            color: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .metric-card h3 {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .metric-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .action-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+            background-color: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .action-icon {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary);
+        }
+
+        /* Course Management Styles */
+        .course-grid {
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .course-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .course-cover {
+            height: 160px;
+            border-radius: var(--radius) var(--radius) 0 0;
+            background-color: var(--primary);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .course-content {
+            padding: var(--spacing-md);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .course-progress {
+            margin-top: var(--spacing-md);
+        }
+
+        .bulk-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        /* Student Management Styles */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--background);
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        tr:hover {
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: var(--spacing-lg);
+            gap: var(--spacing-sm);
+        }
+
+        .page-btn {
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .page-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Content Management Styles */
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-sm);
+            background-color: var(--background);
+            border: 1px solid var(--border);
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .toolbar-btn {
+            background: none;
+            border: none;
+            padding: 6px 10px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .toolbar-btn:hover {
+            background-color: var(--surface);
+        }
+
+        .editor-content {
+            min-height: 200px;
+            padding: var(--spacing-md);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: var(--spacing-xl);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .media-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .media-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        /* Analytics Styles */
+        .widgets-grid {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .widget {
+            background-color: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: var(--spacing-lg);
+        }
+
+        .export-options {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+
+        /* Activity Feed */
+        .activity-feed {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .activity-item {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .activity-avatar {
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex-grow: 1;
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Hidden utility classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Modal Container -->
+    <div id="modal-container"></div>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">EduManage Pro</a>
+                
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-view="dashboard">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-view="courses">Courses</a></li>
+                    <li><a href="#" class="nav-link" data-view="students">Students</a></li>
+                    <li><a href="#" class="nav-link" data-view="content">Content</a></li>
+                    <li><a href="#" class="nav-link" data-view="analytics">Analytics</a></li>
+                </ul>
+                
+                <div class="user-actions">
+                    <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+                    <div style="position: relative;">
+                        <button class="btn btn-outline" style="position: relative;" id="notifications-btn">
+                            🔔
+                            <span class="notification-badge">3</span>
+                        </button>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=2563eb&color=fff" alt="User Avatar" class="avatar">
+                        <span>Admin User</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="view active">
+                <div class="section-title">
+                    <h2>Dashboard Overview</h2>
+                    <div class="search-bar">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="input search-input" placeholder="Search...">
+                    </div>
+                </div>
+
+                <div class="grid metrics-grid mb-xl">
+                    <div class="metric-card">
+                        <h3>Total Courses</h3>
+                        <div class="value">42</div>
+                        <p class="mt-sm">↑ 12% from last month</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Active Students</h3>
+                        <div class="value">1,248</div>
+                        <p class="mt-sm">↑ 8% from last month</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Completion Rate</h3>
+                        <div class="value">78%</div>
+                        <p class="mt-sm">↑ 5% from last month</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Pending Enrollments</h3>
+                        <div class="value">36</div>
+                        <p class="mt-sm">↓ 3% from last month</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 mb-xl">
+                    <div class="col-span-8">
+                        <div class="card">
+                            <h3>Enrollment Trends</h3>
+                            <div class="chart-container">
+                                <canvas id="enrollmentChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-4">
+                        <div class="card">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions">
+                                <div class="action-card">
+                                    <div class="action-icon">📚</div>
+                                    <span>Create Course</span>
+                                </div>
+                                <div class="action-card">
+                                    <div class="action-icon">👥</div>
+                                    <span>Add Students</span>
+                                </div>
+                                <div class="action-card">
+                                    <div class="action-icon">📊</div>
+                                    <span>View Reports</span>
+                                </div>
+                                <div class="action-card">
+                                    <div class="action-icon">⚙️</div>
+                                    <span>Settings</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12">
+                    <div class="col-span-8">
+                        <div class="card">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-feed">
+                                <div class="activity-item">
+                                    <div class="activity-avatar">
+                                        <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=10b981&color=fff" alt="Alex Johnson" class="avatar">
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Alex Johnson</strong> completed "Advanced JavaScript"</p>
+                                        <div class="activity-time">2 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-avatar">
+                                        <img src="https://ui-avatars.com/api/?name=Sarah+Miller&background=2563eb&color=fff" alt="Sarah Miller" class="avatar">
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Sarah Miller</strong> enrolled in "Data Science Fundamentals"</p>
+                                        <div class="activity-time">5 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-avatar">
+                                        <img src="https://ui-avatars.com/api/?name=Michael+Chen&background=f59e0b&color=fff" alt="Michael Chen" class="avatar">
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Michael Chen</strong> submitted assignment for "Web Development"</p>
+                                        <div class="activity-time">Yesterday</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-avatar">
+                                        <img src="https://ui-avatars.com/api/?name=Emma+Wilson&background=ef4444&color=fff" alt="Emma Wilson" class="avatar">
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>Emma Wilson</strong> started "Machine Learning Basics"</p>
+                                        <div class="activity-time">2 days ago</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-4">
+                        <div class="card">
+                            <h3>Top Performing Courses</h3>
+                            <div class="mt-md">
+                                <div class="mb-md">
+                                    <div class="flex justify-between mb-xs">
+                                        <span>Advanced JavaScript</span>
+                                        <span>92%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-md">
+                                    <div class="flex justify-between mb-xs">
+                                        <span>Data Science Fundamentals</span>
+                                        <span>87%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 87%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-md">
+                                    <div class="flex justify-between mb-xs">
+                                        <span>Web Development</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-md">
+                                    <div class="flex justify-between mb-xs">
+                                        <span>Machine Learning Basics</span>
+                                        <span>81%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 81%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses View -->
+            <div id="courses-view" class="view hidden">
+                <div class="section-title">
+                    <h2>Course Management</h2>
+                    <div class="flex gap-md">
+                        <div class="search-bar">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" class="input search-input" placeholder="Search courses...">
+                        </div>
+                        <button class="btn btn-primary">+ New Course</button>
+                    </div>
+                </div>
+
+                <div class="bulk-actions">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="select-all">
+                        <label for="select-all">Select All</label>
+                    </div>
+                    <button class="btn btn-outline">Bulk Actions</button>
+                    <div class="flex gap-sm">
+                        <div class="filter-chip active">All</div>
+                        <div class="filter-chip">Active</div>
+                        <div class="filter-chip">Draft</div>
+                        <div class="filter-chip">Archived</div>
+                    </div>
+                </div>
+
+                <div class="grid course-grid">
+                    <div class="card course-card">
+                        <div class="course-cover" style="background: linear-gradient(135deg, #2563eb, #3b82f6);"></div>
+                        <div class="course-content">
+                            <h4>Advanced JavaScript</h4>
+                            <div class="course-meta">
+                                <span>Instructor: Alex Johnson</span>
+                                <span>Duration: 8 weeks</span>
+                            </div>
+                            <p>Master modern JavaScript concepts including ES6+, async programming, and advanced patterns.</p>
+                            <div class="course-progress mt-auto">
+                                <div class="flex justify-between mb-xs">
+                                    <span>Progress</span>
+                                    <span>78%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card course-card">
+                        <div class="course-cover" style="background: linear-gradient(135deg, #10b981, #34d399);"></div>
+                        <div class="course-content">
+                            <h4>Data Science Fundamentals</h4>
+                            <div class="course-meta">
+                                <span>Instructor: Sarah Miller</span>
+                                <span>Duration: 10 weeks</span>
+                            </div>
+                            <p>Introduction to data analysis, visualization, and machine learning with Python.</p>
+                            <div class="course-progress mt-auto">
+                                <div class="flex justify-between mb-xs">
+                                    <span>Progress</span>
+                                    <span>65%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card course-card">
+                        <div class="course-cover" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);"></div>
+                        <div class="course-content">
+                            <h4>Web Development</h4>
+                            <div class="course-meta">
+                                <span>Instructor: Michael Chen</span>
+                                <span>Duration: 12 weeks</span>
+                            </div>
+                            <p>Full-stack web development with HTML, CSS, JavaScript, and Node.js.</p>
+                            <div class="course-progress mt-auto">
+                                <div class="flex justify-between mb-xs">
+                                    <span>Progress</span>
+                                    <span>92%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card course-card">
+                        <div class="course-cover" style="background: linear-gradient(135deg, #ef4444, #f87171);"></div>
+                        <div class="course-content">
+                            <h4>Machine Learning Basics</h4>
+                            <div class="course-meta">
+                                <span>Instructor: Emma Wilson</span>
+                                <span>Duration: 6 weeks</span>
+                            </div>
+                            <p>Foundational concepts in machine learning algorithms and applications.</p>
+                            <div class="course-progress mt-auto">
+                                <div class="flex justify-between mb-xs">
+                                    <span>Progress</span>
+                                    <span>45%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students View -->
+            <div id="students-view" class="view hidden">
+                <div class="section-title">
+                    <h2>Student Management</h2>
+                    <div class="flex gap-md">
+                        <div class="search-bar">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" class="input search-input" placeholder="Search students...">
+                        </div>
+                        <button class="btn btn-primary">+ Add Student</button>
+                    </div>
+                </div>
+
+                <div class="table-container card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input type="checkbox" id="select-all-students">
+                                </th>
+                                <th>Student</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Enrolled Courses</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="flex items-center gap-sm">
+                                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=2563eb&color=fff" alt="John Doe" class="avatar">
+                                        <span>John Doe</span>
+                                    </div>
+                                </td>
+                                <td>john.doe@example.com</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>3</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="showStudentModal()">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="flex items-center gap-sm">
+                                        <img src="https://ui-avatars.com/api/?name=Jane+Smith&background=10b981&color=fff" alt="Jane Smith" class="avatar">
+                                        <span>Jane Smith</span>
+                                    </div>
+                                </td>
+                                <td>jane.smith@example.com</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>2</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="showStudentModal()">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="flex items-center gap-sm">
+                                        <img src="https://ui-avatars.com/api/?name=Robert+Brown&background=f59e0b&color=fff" alt="Robert Brown" class="avatar">
+                                        <span>Robert Brown</span>
+                                    </div>
+                                </td>
+                                <td>robert.brown@example.com</td>
+                                <td><span class="badge badge-warning">Pending</span></td>
+                                <td>1</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="showStudentModal()">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="flex items-center gap-sm">
+                                        <img src="https://ui-avatars.com/api/?name=Emily+Davis&background=ef4444&color=fff" alt="Emily Davis" class="avatar">
+                                        <span>Emily Davis</span>
+                                    </div>
+                                </td>
+                                <td>emily.davis@example.com</td>
+                                <td><span class="badge badge-success">Active</span></td>
+                                <td>4</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="showStudentModal()">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox"></td>
+                                <td>
+                                    <div class="flex items-center gap-sm">
+                                        <img src="https://ui-avatars.com/api/?name=Michael+Wilson&background=8b5cf6&color=fff" alt="Michael Wilson" class="avatar">
+                                        <span>Michael Wilson</span>
+                                    </div>
+                                </td>
+                                <td>michael.wilson@example.com</td>
+                                <td><span class="badge badge-error">Inactive</span></td>
+                                <td>0</td>
+                                <td>
+                                    <button class="btn btn-outline" onclick="showStudentModal()">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">Next →</button>
+                </div>
+            </div>
+
+            <!-- Content View -->
+            <div id="content-view" class="view hidden">
+                <div class="section-title">
+                    <h2>Content Management</h2>
+                    <div class="flex gap-md">
+                        <div class="search-bar">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" class="input search-input" placeholder="Search content...">
+                        </div>
+                        <button class="btn btn-primary">+ New Content</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-12 mb-xl">
+                    <div class="col-span-8">
+                        <div class="card">
+                            <h3>Content Editor</h3>
+                            <div class="editor-toolbar">
+                                <button class="toolbar-btn">B</button>
+                                <button class="toolbar-btn">I</button>
+                                <button class="toolbar-btn">U</button>
+                                <button class="toolbar-btn">H1</button>
+                                <button class="toolbar-btn">H2</button>
+                                <button class="toolbar-btn">Link</button>
+                                <button class="toolbar-btn">Image</button>
+                                <button class="toolbar-btn">List</button>
+                            </div>
+                            <div class="editor-content" contenteditable="true">
+                                Start typing your content here...
+                            </div>
+                        </div>
+
+                        <div class="upload-area mt-xl">
+                            <h3>Upload Files</h3>
+                            <p>Drag & drop files here or click to browse</p>
+                            <button class="btn btn-outline mt-md">Choose Files</button>
+                        </div>
+                    </div>
+                    <div class="col-span-4">
+                        <div class="card">
+                            <h3>Media Gallery</h3>
+                            <div class="media-grid">
+                                <div class="media-item">
+                                    <img src="https://picsum.photos/id/10/300/200" alt="Media 1">
+                                </div>
+                                <div class="media-item">
+                                    <img src="https://picsum.photos/id/11/300/200" alt="Media 2">
+                                </div>
+                                <div class="media-item">
+                                    <img src="https://picsum.photos/id/12/300/200" alt="Media 3">
+                                </div>
+                                <div class="media-item">
+                                    <img src="https://picsum.photos/id/13/300/200" alt="Media 4">
+                                </div>
+                                <div class="media-item">
+                                    <img src="https://picsum.photos/id/14/300/200" alt="Media 5">
+                                </div>
+                                <div class="media-item">
+                                    <img src="https://picsum.photos/id/15/300/200" alt="Media 6">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics View -->
+            <div id="analytics-view" class="view hidden">
+                <div class="section-title">
+                    <h2>Analytics & Reporting</h2>
+                    <div class="flex gap-md">
+                        <div class="search-bar">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" class="input search-input" placeholder="Search reports...">
+                        </div>
+                        <button class="btn btn-primary">Export Report</button>
+                    </div>
+                </div>
+
+                <div class="grid widgets-grid mb-xl">
+                    <div class="widget">
+                        <h3>Course Completion Rates</h3>
+                        <div class="chart-container">
+                            <canvas id="completionChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="widget">
+                        <h3>Student Engagement</h3>
+                        <div class="chart-container">
+                            <canvas id="engagementChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="widget">
+                        <h3>Revenue Overview</h3>
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Detailed Reports</h3>
+                    <div class="export-options">
+                        <button class="btn btn-outline">Export as PDF</button>
+                        <button class="btn btn-outline">Export as CSV</button>
+                        <button class="btn btn-outline">Export as Excel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // DOM Elements
+        const views = document.querySelectorAll('.view');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const themeToggle = document.querySelector('.theme-toggle');
+        const toastContainer = document.getElementById('toast-container');
+        const modalContainer = document.getElementById('modal-container');
+
+        // View Navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetView = link.getAttribute('data-view');
+                
+                // Update active nav link
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show target view
+                views.forEach(view => {
+                    view.classList.add('hidden');
+                    if (view.id === `${targetView}-view`) {
+                        view.classList.remove('hidden');
+                    }
+                });
+            });
+        });
+
+        // Theme Toggle
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            themeToggle.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            showToast('Theme updated successfully!', 'success');
+        });
+
+        // Toast Notification System
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type} show`;
+            toast.innerHTML = `
+                <div>${message}</div>
+                <button onclick="this.parentElement.remove()" style="margin-left: 10px; background: none; border: none; cursor: pointer;">×</button>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        // Student Modal
+        function showStudentModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div style="padding: var(--spacing-lg);">
+                        <div class="flex justify-between items-center mb-lg">
+                            <h3>Student Profile</h3>
+                            <button onclick="this.closest('.modal').remove()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                        </div>
+                        
+                        <div class="flex items-center gap-md mb-xl">
+                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=2563eb&color=fff" alt="John Doe" class="avatar" style="width: 80px; height: 80px;">
+                            <div>
+                                <h4>John Doe</h4>
+                                <p class="mb-xs">Student ID: STU-001234</p>
+                                <span class="badge badge-success">Active</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-12 gap-md mb-xl">
+                            <div class="col-span-6">
+                                <h5>Contact Information</h5>
+                                <p>Email: john.doe@example.com</p>
+                                <p>Phone: (555) 123-4567</p>
+                                <p>Address: 123 Education St, Learning City</p>
+                            </div>
+                            <div class="col-span-6">
+                                <h5>Enrollment Details</h5>
+                                <p>Enrolled Courses: 3</p>
+                                <p>Last Login: 2 hours ago</p>
+                                <p>Account Created: Jan 15, 2023</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-xl">
+                            <h5>Current Courses</h5>
+                            <div class="mt-md">
+                                <div class="mb-md">
+                                    <div class="flex justify-between mb-xs">
+                                        <span>Advanced JavaScript</span>
+                                        <span>78% Complete</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 78%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-md">
+                                    <div class="flex justify-between mb-xs">
+                                        <span>Data Science Fundamentals</span>
+                                        <span>65% Complete</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-md">
+                                    <div class="flex justify-between mb-xs">
+                                        <span>Web Development</span>
+                                        <span>92% Complete</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-md">
+                            <button class="btn btn-primary">Save Changes</button>
+                            <button class="btn btn-outline" onclick="this.closest('.modal').remove()">Close</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Enrollment Chart
+            const enrollmentCtx = document.getElementById('enrollmentChart').getContext('2d');
+            new Chart(enrollmentCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'New Enrollments',
+                        data: [120, 190, 150, 220, 180, 250],
+                        borderColor: '#2563eb',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Completion Chart
+            const completionCtx = document.getElementById('completionChart').getContext('2d');
+            new Chart(completionCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['JavaScript', 'Data Science', 'Web Dev', 'ML Basics', 'Design'],
+                    datasets: [{
+                        label: 'Completion Rate (%)',
+                        data: [92, 87, 85, 81, 76],
+                        backgroundColor: [
+                            'rgba(37, 99, 235, 0.7)',
+                            'rgba(16, 185, 129, 0.7)',
+                            'rgba(245, 158, 11, 0.7)',
+                            'rgba(239, 68, 68, 0.7)',
+                            'rgba(139, 92, 246, 0.7)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // Engagement Chart
+            const engagementCtx = document.getElementById('engagementChart').getContext('2d');
+            new Chart(engagementCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Video Views', 'Assignment Submissions', 'Forum Posts', 'Quiz Attempts'],
+                    datasets: [{
+                        data: [45, 25, 20, 10],
+                        backgroundColor: [
+                            '#2563eb',
+                            '#10b981',
+                            '#f59e0b',
+                            '#ef4444'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                    datasets: [{
+                        label: 'Revenue ($)',
+                        data: [12500, 18900, 21500, 24800],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        });
+
+        // Simulate loading
+        setTimeout(() => {
+            showToast('Welcome to EduManage Pro! System loaded successfully.', 'success');
+        }, 1000);
+    </script>
+</body>
+</html>
